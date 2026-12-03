@@ -33,7 +33,6 @@ def git_communication_validation(master_directory:str, git_username:str, git_tok
         Path("Experts/Advisors")    : "MQL5Experts",
         Path("Include/Expert")      : "MQL5Include",
         Path("Scripts")             : "MQL5Scripts",
-        Path("Files")               : "Screenshots"
     }
 
     for directory in paths.keys():
