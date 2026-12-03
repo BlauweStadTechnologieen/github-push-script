@@ -1,9 +1,8 @@
 import os
 import error_handler
-from validate_directory import is_existing_directory
 import logging
 
-logging = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 
 def add_gitignore_entries(cwd:str, remote_repo_name:str, name: str = ".gitignore") -> str | None:
     """
@@ -21,7 +20,7 @@ def add_gitignore_entries(cwd:str, remote_repo_name:str, name: str = ".gitignore
     
         gitignore_path = os.path.join(cwd, name)
 
-        if not is_existing_directory(gitignore_path):
+        if not os.path.isfile(gitignore_path):
 
             with open(gitignore_path, "w") as write:
 
@@ -30,8 +29,12 @@ def add_gitignore_entries(cwd:str, remote_repo_name:str, name: str = ".gitignore
                 write.write("!*.ex5\n")
                 write.write("!*.mqh\n")
                 write.write("!*.py\n")
+                write.write("!requirements.txt\n")
+                write.write("latest_sha.txt\n")
+                write.write("!.gitignore\n")
+                
 
-                status_message = f"Created .gitignore file for {remote_repo_name} with entries to ignore all files except .mq5, .ex5, .mqh, and .py files."
+                status_message = f"Created .gitignore file for {remote_repo_name} with entries to ignore all files except .mq5, .ex5, .mqh, .py files and requirements.txt (latest_sha.txt is always ignored)."
                 error_handler.status_logger("Gitignore File Created", status_message)
 
                 return gitignore_path

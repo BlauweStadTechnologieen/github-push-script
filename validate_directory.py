@@ -13,16 +13,20 @@ def is_existing_directory(cwd: str) -> bool:
 
     Returns:
         bool: True if the directory exists, False otherwise.
+
+    Notes:
+        A missing directory is often expected (e.g. before it is created or cloned), so this only logs at DEBUG level.
+        Callers decide whether a missing directory is an error.
     """
 
-    if os.path.exists(cwd) and os.path.isdir(cwd):
-                
-        status_logger("Directory Existence Validation", f"The directory path: {cwd} is valid & is a directory.")
-        
-        return True     
-    
-    status_logger("Directory Existence Validation", f"The directory path: {cwd} is not valid.", logging_level=logging.ERROR)
-    
+    if os.path.isdir(cwd):
+
+        status_logger("Directory Existence Check", f"The directory path: {cwd} exists.", logging_level=logging.DEBUG)
+
+        return True
+
+    status_logger("Directory Existence Check", f"The directory path: {cwd} does not exist.", logging_level=logging.DEBUG)
+
     return False
 
 def is_valid_directory(cwd:str) -> bool:

@@ -205,9 +205,11 @@ def is_git_repo(cwd:str) -> bool:
             status_logger("Git Repository Error", f"The repository at {cwd} is in a detached HEAD state.", logging_level = logging.WARNING)
 
             return False
-                
+
         return True
-    
+
+    status_logger("Git Repository Validation", f"No .git folder found in {cwd}. The repository will be cloned.")
+
     return False
     
 def run_me_them_commands(cwd:str, package_name:str) -> bool:
@@ -294,9 +296,7 @@ def push_to_github() -> None:
         
         cwd = os.path.join(parent_dir, directory, package)
         
-        if not is_existing_directory(cwd):
-        
-            os.makedirs(cwd, exist_ok=True)
+        os.makedirs(cwd, exist_ok=True)
 
         if not is_valid_directory(cwd):
             

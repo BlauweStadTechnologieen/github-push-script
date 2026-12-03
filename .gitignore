@@ -1,0 +1,5 @@
+ECHO is on.
+*
+!*.py
+!requirements.txt
+!.gitignore
