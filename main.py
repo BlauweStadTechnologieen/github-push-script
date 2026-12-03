@@ -2,7 +2,6 @@ import os
 import repositories
 from error_handler import status_logger
 import requests
-from send_email import send_message
 from dotenv import load_dotenv
 from run_command import run_command
 from git_pull import init_git_pull_command
@@ -293,15 +292,7 @@ def push_to_github() -> None:
         
     for directory, remote_repo in git_link_validation.items():
         
-        from settings import repositories_to_bypass_commit_messages
-        
-        if remote_repo in repositories_to_bypass_commit_messages():
-
-            cwd = os.path.join(parent_dir, directory)
-        
-        else:
-
-            cwd = os.path.join(parent_dir, directory, package)
+        cwd = os.path.join(parent_dir, directory, package)
         
         if not is_existing_directory(cwd):
         
@@ -328,10 +319,6 @@ def push_to_github() -> None:
             continue
 
         changed_dirs.extend(changed_package)
-        
-    if changed_dirs:
-        
-        send_message(changed_dirs)
                     
     return None
         

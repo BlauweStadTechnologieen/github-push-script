@@ -1,7 +1,6 @@
 import os
 import error_handler
 from validate_directory import is_existing_directory
-from settings import repositories_to_bypass_commit_messages
 import logging
 
 logging = logging.getLogger(__name__)
@@ -24,32 +23,18 @@ def add_gitignore_entries(cwd:str, remote_repo_name:str, name: str = ".gitignore
 
         if not is_existing_directory(gitignore_path):
 
-            if remote_repo_name in repositories_to_bypass_commit_messages():
-                
-                with open(gitignore_path, "w") as write:
+            with open(gitignore_path, "w") as write:
 
-                    write.write("*\n")
-                    write.write("!*.png\n")
+                write.write("*\n")
+                write.write("!*.mq5\n")
+                write.write("!*.ex5\n")
+                write.write("!*.mqh\n")
+                write.write("!*.py\n")
 
-                    status_message = f"Created .gitignore file for {remote_repo_name} with entries to ignore all files except .png files."
-                    error_handler.status_logger("Gitignore File Created", status_message)
-    
-                    return gitignore_path
-            
-            else:
-            
-                with open(gitignore_path, "w") as write:
+                status_message = f"Created .gitignore file for {remote_repo_name} with entries to ignore all files except .mq5, .ex5, .mqh, and .py files."
+                error_handler.status_logger("Gitignore File Created", status_message)
 
-                    write.write("*\n")
-                    write.write("!*.mq5\n")
-                    write.write("!*.ex5\n")
-                    write.write("!*.mqh\n")
-                    write.write("!*.py\n")
-
-                    status_message = f"Created .gitignore file for {remote_repo_name} with entries to ignore all files except .mq5, .ex5, .mqh, and .py files."
-                    error_handler.status_logger("Gitignore File Created", status_message)
-    
-                    return gitignore_path
+                return gitignore_path
 
         else:
 

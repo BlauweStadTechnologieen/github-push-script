@@ -16,15 +16,10 @@ def all_env_vars_exist() -> bool:
         "GITHUB_TOKEN",
         "PARENT_DIRECTORY",
         "PACKAGE_NAME",
-        "SENDER_EMAIL",
         "SENDER_NAME",
         "SENDER_DEPARTMENT",
         "REQUESTER_NAME",
         "REQUESTER_EMAIL",
-        "SMTP_SERVER",
-        "SMTP_PORT",
-        "SMTP_EMAIL",
-        "SMTP_PASSWORD",
         "FRESHDESK_DOMAIN",
         "FRESHDESK_API_KEY"
     ]

@@ -18,14 +18,6 @@ def commit_message_validation(package_name:str) -> str:
     while True:
 
             try:
-
-                from settings import repositories_to_bypass_commit_messages
-
-                if package_name in repositories_to_bypass_commit_messages():
-                     
-                     commit_message = f"New {package_name} Commit - Automated Commit Message"
-
-                     return commit_message
                 
                 commit_message = input(f"Please enter your commit message for {package_name.title()}....")
 
